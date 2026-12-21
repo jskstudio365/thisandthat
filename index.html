@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이것저것</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root {
+    --bg: #f3f1ff;
+    --surface: #ffffff;
+    --ink: #1a1633;
+    --muted: #6c6890;
+    --line: #e4e0f7;
+    --indigo: #5b4cf5;
+    --violet: #b04cf0;
+    --pink: #ff4d8d;
+    --orange: #ff8a3d;
+    --cyan: #1ec8e8;
+    --grad: linear-gradient(100deg, var(--indigo), var(--violet) 50%, var(--pink));
+    --ad-line: #cfc9ee;
+    --radius: 22px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    position: relative;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+                 "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    line-height: 1.5;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* 배경에 번지는 색 */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(520px 420px at 8% 6%,  rgba(91, 76, 245, .22), transparent 70%),
+      radial-gradient(560px 460px at 94% 12%, rgba(255, 77, 141, .20), transparent 70%),
+      radial-gradient(600px 500px at 80% 92%, rgba(30, 200, 232, .20), transparent 70%),
+      radial-gradient(500px 420px at 6% 88%,  rgba(255, 138, 61, .16), transparent 70%);
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  /* ---------- 헤더 (전체 폭, 맨 위) ---------- */
+  .site-header {
+    position: relative;
+    text-align: center;
+    padding: 76px 16px 60px;
+    overflow: hidden;
+  }
+
+  .logo {
+    position: relative;
+    z-index: 1;
+    display: inline-block;
+    font-size: clamp(40px, 8vw, 68px);
+    font-weight: 900;
+    letter-spacing: -0.06em;
+    line-height: 1.05;
+    background: var(--grad);
+    -webkit-background-clip: text;
+            background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 10px 24px rgba(176, 76, 240, .28));
+  }
+
+  .tagline {
+    position: relative;
+    z-index: 1;
+    margin-top: 14px;
+    font-size: clamp(16px, 2.6vw, 21px);
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+  }
+
+  /* 헤더 장식 도형 */
+  .shape {
+    position: absolute;
+    z-index: 0;
+    pointer-events: none;
+    animation: float 7s ease-in-out infinite;
+  }
+  .s1 { width: 64px;  height: 64px;  left: 12%; top: 22%; border-radius: 50%; background: linear-gradient(135deg, var(--cyan), var(--indigo)); animation-delay: 0s; }
+  .s2 { width: 44px;  height: 44px;  left: 22%; bottom: 14%; border-radius: 14px; background: linear-gradient(135deg, var(--orange), var(--pink)); transform: rotate(18deg); animation-delay: -2s; }
+  .s3 { width: 78px;  height: 78px;  right: 13%; top: 16%; border-radius: 26px; background: linear-gradient(135deg, var(--pink), var(--violet)); animation-delay: -4s; }
+  .s4 { width: 38px;  height: 38px;  right: 24%; bottom: 16%; border-radius: 50%; background: linear-gradient(135deg, var(--orange), #ffd23d); animation-delay: -1s; }
+  .s5 { width: 120px; height: 120px; left: 3%;  bottom: 26px; border-radius: 50%; border: 14px solid rgba(91, 76, 245, .18); animation-delay: -3s; }
+  .s6 { width: 100px; height: 100px; right: 3%; bottom: 30px; border-radius: 50%; border: 12px solid rgba(255, 77, 141, .18); animation-delay: -5s; }
+
+  @keyframes float {
+    0%, 100% { translate: 0 0; }
+    50%      { translate: 0 -14px; }
+  }
+
+  /* ---------- 본문 레이아웃 ---------- */
+  .page {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 0 16px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* 좌우 세로 광고: 큰 화면에서만, 제목 영역 아래부터 시작 */
+  .side { display: none; }
+
+  @media (min-width: 1280px) {
+    .page {
+      max-width: 1280px;
+      grid-template-columns: 160px minmax(0, 880px) 160px;
+      gap: 24px;
+    }
+    .side {
+      display: block;
+      position: sticky;          /* 스크롤해도 화면에 계속 고정 */
+      top: 24px;
+      align-self: start;
+      height: min(600px, calc(100vh - 48px));
+    }
+  }
+
+  /* ---------- 광고 자리 ---------- */
+  .ad {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    border: 1.5px dashed var(--ad-line);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, .6);
+    -webkit-backdrop-filter: blur(6px);
+            backdrop-filter: blur(6px);
+    color: var(--muted);
+    font-size: 13px;
+    letter-spacing: 0.02em;
+    text-align: center;
+  }
+
+  .ad-wide {
+    grid-column: 1 / -1;
+    height: 90px;
+  }
+
+  /* ---------- 퀴즈 박스 그리드 ---------- */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    padding-bottom: 8px;
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    aspect-ratio: 1 / 1;           /* 정사각형 */
+    background: var(--surface);
+    border: 2px solid transparent;
+    border-radius: var(--radius);
+    background:
+      linear-gradient(var(--surface), var(--surface)) padding-box,
+      linear-gradient(135deg, var(--line), var(--line)) border-box;
+    overflow: hidden;
+    box-shadow: 0 8px 24px -16px rgba(60, 40, 160, .35);
+    transition: transform .25s ease, box-shadow .25s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-6px) rotate(-.4deg);
+    background:
+      linear-gradient(var(--surface), var(--surface)) padding-box,
+      linear-gradient(135deg, var(--cyan), var(--indigo) 40%, var(--pink) 80%, var(--orange)) border-box;
+    box-shadow: 0 22px 40px -16px rgba(120, 60, 220, .5);
+  }
+
+  .card:focus-visible {
+    outline: 3px solid var(--indigo);
+    outline-offset: 3px;
+  }
+
+  /* 위쪽 사진 영역 */
+  .thumb {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .5s ease;
+  }
+
+  .card:hover .thumb img { transform: scale(1.07); }
+
+  /* 사진을 넣기 전 빈 상태: 박스마다 다른 색 */
+  .thumb:empty {
+    background:
+      radial-gradient(circle at 25% 20%, rgba(255,255,255,.55), transparent 45%),
+      linear-gradient(135deg, var(--c1, var(--indigo)), var(--c2, var(--pink)));
+  }
+  .card:nth-of-type(6n+1) { --c1: #6a5cff; --c2: #c14cf0; }
+  .card:nth-of-type(6n+2) { --c1: #ff6aa2; --c2: #ff9a4d; }
+  .card:nth-of-type(6n+3) { --c1: #25c8e6; --c2: #5b6cf5; }
+  .card:nth-of-type(6n+4) { --c1: #ff9a4d; --c2: #ffd23d; }
+  .card:nth-of-type(6n+5) { --c1: #9b5cf6; --c2: #ff5d9a; }
+  .card:nth-of-type(6n)   { --c1: #2fd6a5; --c2: #25a8e6; }
+
+  /* 아래쪽 제목 영역 */
+  .title {
+    padding: 14px 16px 16px;
+    min-height: calc(2 * 1.4em + 30px);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: -0.025em;
+  }
+
+  .title span {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* ---------- 푸터 ---------- */
+  .site-footer {
+    position: relative;
+    margin-top: 56px;
+    padding: 40px 16px 48px;
+    text-align: center;
+    font-size: 13px;
+    line-height: 1.9;
+    color: #bdb8e6;
+    background: linear-gradient(180deg, #211b4a, #15112f);
+  }
+
+  .site-footer::before {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; top: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--cyan), var(--indigo), var(--violet), var(--pink), var(--orange));
+  }
+
+  .site-footer a { color: #fff; text-decoration: none; }
+  .site-footer a:hover { color: var(--orange); }
+
+  /* ---------- 작은 화면: 2열 ---------- */
+  @media (max-width: 768px) {
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .ad-wide { height: 100px; }
+    .site-header { padding: 52px 16px 40px; }
+    .s1 { width: 40px; height: 40px; left: 6%; }
+    .s2 { width: 28px; height: 28px; left: 14%; }
+    .s3 { width: 48px; height: 48px; right: 7%; }
+    .s4 { width: 26px; height: 26px; right: 16%; }
+    .s5, .s6 { display: none; }
+    .title { font-size: 14px; padding: 12px 12px 14px; min-height: calc(2 * 1.4em + 26px); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .shape { animation: none; }
+    .card, .thumb img { transition: none; }
+    .card:hover { transform: none; }
+    .card:hover .thumb img { transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- 맨 위 제목 영역: 좌우 광고는 이 아래부터 시작합니다 -->
+<header class="site-header">
+  <span class="shape s1" aria-hidden="true"></span>
+  <span class="shape s2" aria-hidden="true"></span>
+  <span class="shape s3" aria-hidden="true"></span>
+  <span class="shape s4" aria-hidden="true"></span>
+  <span class="shape s5" aria-hidden="true"></span>
+  <span class="shape s6" aria-hidden="true"></span>
+
+  <a class="logo" href="/">이것저것</a>
+  <p class="tagline">이것저것 다 해보는 놀이터</p>
+</header>
+
+<div class="page">
+
+  <!-- 왼쪽 세로 광고 (화면 고정) -->
+  <aside class="side" aria-label="광고">
+    <div class="ad">광고<br>160 × 600</div>
+  </aside>
+
+  <!-- 가운데 영역 -->
+  <main>
+    <!--
+      ===== 박스 추가/수정 방법 =====
+      1) 박스를 더 만들려면 아래 <a class="card"> 블록을 통째로 복사해서 붙여넣으세요.
+      2) 링크: href="#" 부분을 퀴즈 페이지 주소로 바꾸세요.
+      3) 사진: <div class="thumb"> 안에 <img src="사진주소" alt="설명"> 을 넣으세요.
+         (사진을 넣기 전에는 박스마다 다른 색 그라데이션이 보입니다)
+      4) 제목: <span> 안의 글자를 바꾸세요.
+      * 가로 광고 배너는 박스 2행마다 자동으로 들어갑니다. (PC: 6개마다 / 모바일: 4개마다)
+    -->
+    <div class="grid" id="grid">
+
+      <a class="card" href="#">
+        <div class="thumb"><!-- <img src="" alt=""> --></div>
+        <div class="title"><span>준비중...</span></div>
+      </a>
+
+      <a class="card" href="#">
+        <div class="thumb"><!-- <img src="" alt=""> --></div>
+        <div class="title"><span>준비중...</span></div>
+      </a>
+
+      <a class="card" href="#">
+        <div class="thumb"><!-- <img src="" alt=""> --></div>
+        <div class="title"><span>준비중...</span></div>
+      </a>
+
+      <a class="card" href="#">
+        <div class="thumb"><!-- <img src="" alt=""> --></div>
+        <div class="title"><span>준비중...</span></div>
+      </a>
+
+      <a class="card" href="#">
+        <div class="thumb"><!-- <img src="" alt=""> --></div>
+        <div class="title"><span>준비중...</span></div>
+      </a>
+
+      <a class="card" href="#">
+        <div class="thumb"><!-- <img src="" alt=""> --></div>
+        <div class="title"><span>준비중...</span></div>
+      </a>
+
+      <a class="card" href="#">
+        <div class="thumb"><!-- <img src="" alt=""> --></div>
+        <div class="title"><span>준비중...</span></div>
+      </a>
+
+      <a class="card" href="#">
+        <div class="thumb"><!-- <img src="" alt=""> --></div>
+        <div class="title"><span>준비중...</span></div>
+      </a>
+
+      <a class="card" href="#">
+        <div class="thumb"><!-- <img src="" alt=""> --></div>
+        <div class="title"><span>준비중...</span></div>
+      </a>
+
+      <a class="card" href="#">
+        <div class="thumb"><!-- <img src="" alt=""> --></div>
+        <div class="title"><span>준비중...</span></div>
+      </a>
+
+      <a class="card" href="#">
+        <div class="thumb"><!-- <img src="" alt=""> --></div>
+        <div class="title"><span>준비중...</span></div>
+      </a>
+
+      <a class="card" href="#">
+        <div class="thumb"><!-- <img src="" alt=""> --></div>
+        <div class="title"><span>준비중...</span></div>
+      </a>
+
+    </div>
+  </main>
+
+  <!-- 오른쪽 세로 광고 (화면 고정) -->
+  <aside class="side" aria-label="광고">
+    <div class="ad">광고<br>160 × 600</div>
+  </aside>
+
+</div>
+
+<footer class="site-footer">
+  <p>&copy; 2026 이것저것. All rights reserved.</p>
+  <p><a href="mailto:jskstudio365@gmail.com">jskstudio365@gmail.com</a></p>
+</footer>
+
+<script>
+  // 박스 2행마다 가로 광고 배너를 자동 삽입
+  // (PC 3열 = 6개마다, 모바일 2열 = 4개마다)
+  (function () {
+    var grid = document.getElementById('grid');
+    var mq = window.matchMedia('(max-width: 768px)');
+
+    function layout() {
+      grid.querySelectorAll('.ad-wide').forEach(function (el) { el.remove(); });
+
+      var cards = grid.querySelectorAll('.card');
+      var perBlock = (mq.matches ? 2 : 3) * 2;
+
+      cards.forEach(function (card, i) {
+        var endOfBlock = (i + 1) % perBlock === 0;
+        var isLast = i === cards.length - 1;
+        if (endOfBlock || isLast) {
+          var banner = document.createElement('div');
+          banner.className = 'ad-wide';
+          banner.setAttribute('aria-label', '광고');
+          banner.innerHTML = '<div class="ad">광고 &nbsp;가로 배너</div>';
+          card.after(banner);
+        }
+      });
+    }
+
+    layout();
+    mq.addEventListener('change', layout);
+  })();
+</script>
+
+</body>
+</html>
