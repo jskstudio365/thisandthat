@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<meta property="og:type" content="website" />
+<meta property="og:title" content="얼굴로 보는 2027년 운세 - 이것저것" />
+<meta property="og:description" content="얼굴로 보는 2027년 운세" />
+<meta property="og:url" content="https://jskstudio365.vercel.app/storage/facefortune.html" />
+<meta property="og:image" content="https://jskstudio365.vercel.app/img/facefortune.png" />
+
+<title>얼굴로 보는 2027년 운세 - 이것저것</title>
+<link rel="icon" type="image/png" sizes="32x32" href="../img/thisandthat.png" />
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root {
+    --bg: #f3f1ff;
+    --surface: #ffffff;
+    --ink: #1a1633;
+    --muted: #6c6890;
+    --line: #e4e0f7;
+    --indigo: #5b4cf5;
+    --violet: #b04cf0;
+    --pink: #ff4d8d;
+    --orange: #ff8a3d;
+    --cyan: #1ec8e8;
+    --grad: linear-gradient(100deg, var(--indigo), var(--violet) 50%, var(--pink));
+    --ad-line: #cfc9ee;
+    --radius: 22px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    position: relative;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+                 "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    line-height: 1.5;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(520px 420px at 8% 6%,  rgba(91, 76, 245, .22), transparent 70%),
+      radial-gradient(560px 460px at 94% 12%, rgba(255, 77, 141, .20), transparent 70%),
+      radial-gradient(600px 500px at 80% 92%, rgba(30, 200, 232, .20), transparent 70%),
+      radial-gradient(500px 420px at 6% 88%,  rgba(255, 138, 61, .16), transparent 70%);
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  /* ---------- 헤더 (메인과 동일) ---------- */
+  .site-header {
+    position: relative;
+    text-align: center;
+    padding: 76px 16px 60px;
+    overflow: hidden;
+  }
+
+  .logo {
+    position: relative;
+    z-index: 1;
+    display: inline-block;
+    font-size: clamp(40px, 8vw, 68px);
+    font-weight: 900;
+    letter-spacing: -0.06em;
+    line-height: 1.05;
+    background: var(--grad);
+    -webkit-background-clip: text;
+            background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 10px 24px rgba(176, 76, 240, .28));
+  }
+
+  .tagline {
+    position: relative;
+    z-index: 1;
+    margin-top: 14px;
+    font-size: clamp(16px, 2.6vw, 21px);
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+  }
+
+  .shape {
+    position: absolute;
+    z-index: 0;
+    pointer-events: none;
+    animation: float 7s ease-in-out infinite;
+  }
+  .s1 { width: 64px;  height: 64px;  left: 12%; top: 22%; border-radius: 50%; background: linear-gradient(135deg, var(--cyan), var(--indigo)); animation-delay: 0s; }
+  .s2 { width: 44px;  height: 44px;  left: 22%; bottom: 14%; border-radius: 14px; background: linear-gradient(135deg, var(--orange), var(--pink)); transform: rotate(18deg); animation-delay: -2s; }
+  .s3 { width: 78px;  height: 78px;  right: 13%; top: 16%; border-radius: 26px; background: linear-gradient(135deg, var(--pink), var(--violet)); animation-delay: -4s; }
+  .s4 { width: 38px;  height: 38px;  right: 24%; bottom: 16%; border-radius: 50%; background: linear-gradient(135deg, var(--orange), #ffd23d); animation-delay: -1s; }
+  .s5 { width: 120px; height: 120px; left: 3%;  bottom: 26px; border-radius: 50%; border: 14px solid rgba(91, 76, 245, .18); animation-delay: -3s; }
+  .s6 { width: 100px; height: 100px; right: 3%; bottom: 30px; border-radius: 50%; border: 12px solid rgba(255, 77, 141, .18); animation-delay: -5s; }
+
+  @keyframes float {
+    0%, 100% { translate: 0 0; }
+    50%      { translate: 0 -14px; }
+  }
+
+  /* ---------- 본문 레이아웃 (메인과 동일) ---------- */
+  .page {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 0 16px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .side { display: none; }
+
+  @media (min-width: 1280px) {
+    .page {
+      max-width: 1280px;
+      grid-template-columns: 160px minmax(0, 880px) 160px;
+      gap: 24px;
+    }
+    .side {
+      display: block;
+      position: sticky;
+      top: 24px;
+      align-self: start;
+      height: min(600px, calc(100vh - 48px));
+    }
+  }
+
+  .ad {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    border: 1.5px dashed var(--ad-line);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, .6);
+    -webkit-backdrop-filter: blur(6px);
+            backdrop-filter: blur(6px);
+    color: var(--muted);
+    font-size: 13px;
+    letter-spacing: 0.02em;
+    text-align: center;
+  }
+
+  .ad-wide { height: 90px; margin-top: 32px; }
+  @media (max-width: 768px) { .ad-wide { height: 100px; } }
+
+  /* ---------- 운세 영역 ---------- */
+  .page-title { text-align: center; margin-bottom: 26px; }
+  .page-title .badge {
+    display: inline-block;
+    padding: 5px 14px;
+    border-radius: 99px;
+    background: var(--grad);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+  .page-title h1 {
+    font-size: clamp(26px, 5.4vw, 40px);
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    line-height: 1.25;
+  }
+  .page-title p { margin-top: 10px; color: var(--muted); font-size: 15px; }
+
+  .card {
+    background:
+      linear-gradient(var(--surface), var(--surface)) padding-box,
+      linear-gradient(135deg, var(--line), var(--line)) border-box;
+    border: 2px solid transparent;
+    border-radius: var(--radius);
+    padding: 28px 26px;
+    box-shadow: 0 8px 24px -16px rgba(60, 40, 160, .35);
+  }
+
+  .field { margin-bottom: 22px; }
+  .field > label, .field > .lbl {
+    display: block; margin-bottom: 8px;
+    font-size: 15px; font-weight: 700; letter-spacing: -0.02em;
+  }
+  .field input[type=date], .field select {
+    width: 100%; padding: 14px 16px; font: inherit; color: var(--ink);
+    background: var(--bg); border: 2px solid transparent; border-radius: 14px; outline: none;
+    transition: border-color .2s;
+  }
+  .field input:focus, .field select:focus { border-color: var(--indigo); }
+
+  .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .seg input { position: absolute; opacity: 0; pointer-events: none; }
+  .seg label {
+    text-align: center; padding: 13px; border-radius: 14px; cursor: pointer;
+    background: var(--bg); font-weight: 700; color: var(--muted);
+    border: 2px solid transparent; transition: .2s;
+  }
+  .seg input:checked + label { background: var(--grad); color: #fff; }
+  .seg input:focus-visible + label { outline: 3px solid var(--indigo); outline-offset: 2px; }
+
+  .btn {
+    width: 100%; padding: 16px; font: inherit; font-size: 17px; font-weight: 800;
+    letter-spacing: -0.02em; color: #fff; background: var(--grad);
+    border: 0; border-radius: 16px; cursor: pointer;
+    box-shadow: 0 14px 28px -14px rgba(120, 60, 220, .6);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .btn:hover { transform: translateY(-3px); box-shadow: 0 20px 34px -14px rgba(120, 60, 220, .7); }
+  .btn:focus-visible { outline: 3px solid var(--indigo); outline-offset: 3px; }
+  .err { color: #e0355f; font-size: 14px; margin: -8px 0 14px; min-height: 1.2em; }
+
+  #result { display: none; }
+  #result.show { display: block; }
+  .loading { text-align: center; padding: 70px 0; color: var(--muted); font-weight: 700; }
+  .loading::after {
+    content: ""; display: block; width: 36px; height: 36px; margin: 16px auto 0;
+    border: 4px solid var(--line); border-top-color: var(--violet); border-radius: 50%;
+    animation: spin .9s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .pillars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 26px; }
+  .pillar { text-align: center; padding: 12px 4px; border-radius: 16px; background: var(--bg); }
+  .pillar small { display: block; color: var(--muted); font-size: 12px; }
+  .pillar b { display: block; font-size: 22px; font-weight: 900; letter-spacing: -0.02em; }
+  .pillar span { font-size: 12px; color: var(--violet); font-weight: 700; }
+
+  .total { display: flex; flex-wrap: wrap; gap: 26px; align-items: center; justify-content: center; }
+  .ring { position: relative; width: 190px; height: 190px; flex: none; }
+  .ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+  .ring .track { stroke: var(--line); }
+  .ring .bar { stroke: var(--violet); stroke-linecap: round; transition: stroke-dashoffset 1.4s cubic-bezier(.2,.8,.2,1); }
+  .ring .num { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .ring .num b {
+    font-size: 54px; font-weight: 900; line-height: 1; letter-spacing: -0.05em;
+    background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .ring .num span { font-size: 13px; color: var(--muted); }
+  .total-text { flex: 1 1 280px; min-width: 0; }
+  .total-text h2 { font-size: 22px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.35; margin-bottom: 8px; }
+  .total-text p { color: var(--muted); font-size: 15px; }
+  .advice { margin-top: 14px; padding: 13px 16px; border-radius: 14px; background: var(--bg); font-size: 15px; }
+  .advice b { color: var(--indigo); margin-right: 6px; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+  .chip { font-size: 13px; padding: 6px 12px; border-radius: 99px; background: var(--bg); color: var(--muted); }
+  .chip b { color: var(--indigo); font-weight: 700; }
+
+  h3.sec { font-size: 19px; font-weight: 800; letter-spacing: -0.03em; margin: 38px 0 16px; }
+  .cats { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 620px) { .cats { grid-template-columns: 1fr; } }
+  .cat { border-radius: 18px; padding: 18px; background: var(--bg); }
+  .cat .top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+  .cat .top h4 { font-size: 16px; font-weight: 800; }
+  .cat .top b { font-size: 26px; font-weight: 900; color: var(--indigo); letter-spacing: -0.04em; }
+  .meter { height: 8px; background: #fff; border-radius: 4px; overflow: hidden; margin-bottom: 12px; }
+  .meter i { display: block; height: 100%; width: 0; background: var(--grad); border-radius: 4px; transition: width 1.2s cubic-bezier(.2,.8,.2,1); }
+  .cat p { font-size: 14px; color: var(--ink); margin-bottom: 6px; }
+  .cat p em { font-style: normal; font-weight: 800; color: var(--violet); margin-right: 4px; }
+
+  .months { display: grid; grid-template-columns: repeat(12, 1fr); gap: 6px; height: 180px; padding-top: 10px; }
+  .mcol { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; font-size: 11px; color: var(--muted); }
+  .mcol i { display: block; width: 100%; max-width: 26px; height: 0; border-radius: 8px 8px 0 0; background: linear-gradient(180deg, var(--cyan), var(--indigo)); transition: height 1.1s cubic-bezier(.2,.8,.2,1); }
+  .mcol.best i { background: linear-gradient(180deg, var(--orange), var(--pink)); }
+  .mcol.worst i { background: #cfc9ee; }
+  .mcol b { font-size: 11px; font-weight: 700; color: var(--ink); margin-bottom: 3px; }
+  .mnote { font-size: 14px; color: var(--muted); margin-top: 14px; }
+  .mnote b { color: var(--ink); }
+  @media (max-width: 520px) { .months { gap: 3px; } .mcol, .mcol b { font-size: 9.5px; } }
+
+  .lucky { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  @media (max-width: 520px) { .lucky { grid-template-columns: 1fr; } }
+  .lucky div { text-align: center; padding: 16px 8px; border-radius: 18px; background: var(--bg); }
+  .lucky small { display: block; color: var(--muted); font-size: 13px; }
+  .lucky b { font-size: 18px; font-weight: 800; letter-spacing: -0.03em; }
+
+  .again { margin-top: 32px; background: var(--bg); color: var(--indigo); box-shadow: none; }
+  .again:hover { box-shadow: none; background: var(--line); }
+  .note { margin-top: 20px; font-size: 12px; color: var(--muted); text-align: center; }
+
+  /* ---------- 공유 ---------- */
+  .share { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  @media (max-width: 520px) { .share { grid-template-columns: 1fr; } }
+  .share button {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 14px 8px; font: inherit; font-size: 15px; font-weight: 800; letter-spacing: -0.02em;
+    border: 0; border-radius: 16px; cursor: pointer; transition: transform .2s;
+  }
+  .share button:hover { transform: translateY(-3px); }
+  .share button:focus-visible { outline: 3px solid var(--indigo); outline-offset: 3px; }
+  .share svg { width: 20px; height: 20px; flex: none; }
+  .share.two { grid-template-columns: 1fr 1fr; margin-top: 10px; }
+  .sh-img { background: var(--grad); color: #fff; }
+  .sh-save { background: var(--bg); color: var(--indigo); }
+  .card-preview { display: none; margin: 18px auto 0; max-width: 340px; }
+  .card-preview.on { display: block; }
+  .card-preview img { display: block; width: 100%; height: auto; border-radius: 16px; box-shadow: 0 14px 30px -16px rgba(60, 40, 160, .5); }
+  .toast {
+    position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 20px);
+    max-width: calc(100vw - 32px); padding: 13px 20px; border-radius: 14px;
+    background: #211b4a; color: #fff; font-size: 14px; font-weight: 600; text-align: center;
+    opacity: 0; pointer-events: none; transition: .3s; z-index: 50;
+  }
+  .toast.on { opacity: 1; transform: translate(-50%, 0); }
+
+  /* ---------- 푸터 (메인과 동일) ---------- */
+  .site-footer {
+    position: relative;
+    margin-top: 56px;
+    padding: 40px 16px 48px;
+    text-align: center;
+    font-size: 13px;
+    line-height: 1.9;
+    color: #bdb8e6;
+    background: linear-gradient(180deg, #211b4a, #15112f);
+  }
+  .site-footer::before {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; top: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--cyan), var(--indigo), var(--violet), var(--pink), var(--orange));
+  }
+  .site-footer a { color: #fff; text-decoration: none; }
+  .site-footer a:hover { color: var(--orange); }
+
+  @media (max-width: 768px) {
+    .site-header { padding: 52px 16px 40px; }
+    .s1 { width: 40px; height: 40px; left: 6%; }
+    .s2 { width: 28px; height: 28px; left: 14%; }
+    .s3 { width: 48px; height: 48px; right: 7%; }
+    .s4 { width: 26px; height: 26px; right: 16%; }
+    .s5, .s6 { display: none; }
+    .card { padding: 22px 18px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .shape { animation: none; }
+    * { transition: none !important; }
+  }
+
+  /* ---------- 얼굴 분석 ---------- */
+  .stage { position: relative; border-radius: 18px; background: var(--bg); overflow: hidden; margin-bottom: 14px; min-height: 260px; display: flex; align-items: center; justify-content: center; }
+  .stage video, .stage canvas { display: none; max-width: 100%; max-height: 460px; }
+  .stage.live video { display: block; transform: scaleX(-1); }
+  .stage.photo canvas { display: block; }
+  .stage .guide { color: var(--muted); font-size: 14px; text-align: center; padding: 24px; }
+  .stage.live .guide, .stage.photo .guide { display: none; }
+  .picks { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+  .picks .btn { background: var(--bg); color: var(--indigo); box-shadow: none; font-size: 15px; }
+  .btn:disabled { opacity: .45; cursor: default; transform: none; }
+  .shot canvas { display: block; max-width: 100%; max-height: 460px; margin: 0 auto 20px; border-radius: 18px; }
+  .shape-name { text-align: center; font-size: 24px; font-weight: 900; }
+  .shape-desc { text-align: center; color: var(--muted); margin-bottom: 22px; }
+  .feats { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+  .feat { padding: 14px 16px; border-radius: 16px; background: var(--bg); }
+  .feat small { display: flex; justify-content: space-between; color: var(--muted); font-size: 12px; }
+  .feat small i { font-style: normal; opacity: .7; }
+  .feat b { display: block; color: var(--indigo); font-size: 16px; }
+  .feat p { font-size: 13px; }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <span class="shape s1" aria-hidden="true"></span>
+  <span class="shape s2" aria-hidden="true"></span>
+  <span class="shape s3" aria-hidden="true"></span>
+  <span class="shape s4" aria-hidden="true"></span>
+  <span class="shape s5" aria-hidden="true"></span>
+  <span class="shape s6" aria-hidden="true"></span>
+
+  <a class="logo" href="../">이것저것</a>
+  <p class="tagline">이것저것 다 해보는 놀이터</p>
+</header>
+
+<div class="page">
+
+  <aside class="side" aria-label="광고">
+    <div class="ad">광고<br>160 × 600</div>
+  </aside>
+
+  <main>
+    <div class="page-title">
+      <span class="badge">丁未年 · 붉은 양의 해</span>
+      <h1>얼굴로 보는 2027년 운세</h1>
+      <p>정면 사진 한 장으로 478개 얼굴 지점을 분석해 내년의 흐름을 살펴보세요.</p>
+    </div>
+
+    <section class="card" id="formCard">
+      <div class="stage" id="stage">
+        <p class="guide">정면을 보고 입을 다문 사진이 가장 정확해요.<br>안경은 벗고, 앞머리는 넘겨 주세요.</p>
+        <video id="video" playsinline muted></video>
+        <canvas id="view"></canvas>
+      </div>
+      <div class="picks">
+        <button class="btn" id="pick" type="button">사진 올리기</button>
+        <button class="btn" id="cam" type="button">카메라로 찍기</button>
+      </div>
+      <input type="file" id="file" accept="image/*" hidden>
+      <div class="err" id="err" role="alert"></div>
+      <button class="btn" id="go" type="button" disabled>관상 분석하기</button>
+      <p class="note">사진은 서버로 전송되지 않고 내 기기 안에서만 분석됩니다.</p>
+    </section>
+
+    <section id="result" aria-live="polite"></section>
+
+    <!-- 운세 박스와 푸터 사이 가로 광고 -->
+    <div class="ad-wide" aria-label="광고">
+      <div class="ad">광고 &nbsp;가로 배너</div>
+    </div>
+  </main>
+
+  <aside class="side" aria-label="광고">
+    <div class="ad">광고<br>160 × 600</div>
+  </aside>
+
+</div>
+
+<footer class="site-footer">
+  <p>&copy; 2026 이것저것. All rights reserved.</p>
+  <p><a href="mailto:jskstudio365@gmail.com">jskstudio365@gmail.com</a></p>
+</footer>
+
+<script>
+/* ---------- 얼굴 계측 (478개 3D 랜드마크) ---------- */
+function measure(lm, iw, ih){
+  const raw = lm.map(p=>[p.x*iw, p.y*ih, p.z*iw]);
+  const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]], dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+  const len=a=>Math.sqrt(dot(a,a)), unit=a=>a.map(v=>v/len(a));
+  /* 얼굴 기준 좌표계로 회전해 고개 기울기·방향 영향을 줄임 */
+  const ex=unit(sub(raw[263],raw[33]));
+  let ey=sub(raw[152],raw[10]); const k=dot(ey,ex); ey=unit(ey.map((v,i)=>v-k*ex[i]));
+  const ez=[ex[1]*ey[2]-ex[2]*ey[1], ex[2]*ey[0]-ex[0]*ey[2], ex[0]*ey[1]-ex[1]*ey[0]];
+  const P=raw.map(p=>{const q=sub(p,raw[168]);return [dot(q,ex),dot(q,ey),dot(q,ez)];});
+  const d=(a,b)=>Math.hypot(P[a][0]-P[b][0],P[a][1]-P[b][1]);
+  const X=i=>P[i][0], Y=i=>P[i][1], Z=i=>P[i][2], avg=(a,b)=>(a+b)/2, deg=r=>r*180/Math.PI;
+  const W=d(234,454), H=d(10,152), bl=avg(d(70,107),d(300,336)), ew=avg(d(33,133),d(263,362));
+  const arch=(o,t,i)=>(Y(o)+(Y(i)-Y(o))*(X(t)-X(o))/(X(i)-X(o))-Y(t))/bl;
+  const a=sub(P[234],P[172]), b=sub(P[152],P[172]);
+  const pairs=[[33,263],[133,362],[70,300],[105,334],[129,358],[61,291],[234,454],[172,397],[54,284]];
+  const mid=avg(X(10),X(152));
+  return {
+    ratio:H/W, up:(Y(9)-Y(10))/H, mid:(Y(2)-Y(9))/H, low:(Y(152)-Y(2))/H,
+    fore:d(54,284)/W, jaw:d(172,397)/W, chin:d(148,377)/W,
+    jawAng:deg(Math.acos((a[0]*b[0]+a[1]*b[1])/Math.hypot(a[0],a[1])/Math.hypot(b[0],b[1]))),
+    browLen:bl/W, arch:avg(arch(70,105,107),arch(300,334,336)),
+    browGap:avg(Y(159)-Y(105),Y(386)-Y(334))/H, glab:d(107,336)/W,
+    eyeW:ew/W, eyeOpen:avg(d(159,145),d(386,374))/ew, eyeGap:d(133,362)/ew,
+    tilt:avg(deg(Math.atan2(Y(133)-Y(33),X(133)-X(33))),deg(Math.atan2(Y(362)-Y(263),X(263)-X(362)))),
+    noseL:(Y(2)-Y(168))/H, noseW:d(129,358)/W, noseH:(avg(Z(129),Z(358))-Z(1))/W,
+    phil:(Y(0)-Y(2))/H, mouthW:d(61,291)/W, lip:(d(0,13)+d(14,17))/d(61,291),
+    corner:(avg(Y(13),Y(14))-avg(Y(61),Y(291)))/d(61,291), chinL:(Y(152)-Y(17))/H,
+    sym:pairs.reduce((s,[l,r])=>s+Math.abs(X(l)+X(r)-2*mid)+Math.abs(Y(l)-Y(r)),0)/pairs.length/W,
+    yaw:deg(Math.asin(ex[2])), pitch:deg(Math.atan2(ey[2],ey[1]))
+  };
+}
+const $=id=>document.getElementById(id);
+const V='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14';
+const MODEL='https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task';
+let lib=null, detectorP=null, stream=null;
+const src=document.createElement('canvas');   // 분석할 원본 사진
+function getDetector(){
+  if(!detectorP) detectorP=(async()=>{
+    lib=await import(V+'/vision_bundle.mjs');
+    const fs=await lib.FilesetResolver.forVisionTasks(V+'/wasm');
+    return lib.FaceLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:MODEL},runningMode:'IMAGE',numFaces:2,outputFaceBlendshapes:true});
+  })().catch(e=>{detectorP=null;throw e;});
+  return detectorP;
+}
+const setErr=m=>$('err').textContent=m;
+
+function setSource(el,w,h,mirror){
+  const s=Math.min(1,1280/Math.max(w,h));
+  src.width=Math.round(w*s); src.height=Math.round(h*s);
+  const c=src.getContext('2d');
+  if(mirror){c.translate(src.width,0);c.scale(-1,1);}
+  c.drawImage(el,0,0,src.width,src.height);
+  const v=$('view'); v.width=src.width; v.height=src.height; v.getContext('2d').drawImage(src,0,0);
+  $('stage').className='stage photo'; $('go').disabled=false; setErr('');
+}
+function stopCam(){ if(stream){stream.getTracks().forEach(t=>t.stop()); stream=null;} $('cam').textContent='카메라로 찍기'; }
+$('file').addEventListener('change',e=>{
+  const f=e.target.files[0]; e.target.value=''; if(!f) return;
+  stopCam();
+  const img=new Image(), url=URL.createObjectURL(f);
+  img.onload=()=>{setSource(img,img.naturalWidth,img.naturalHeight);URL.revokeObjectURL(url);};
+  img.onerror=()=>{setErr('이 사진 형식은 열 수 없어요. JPG나 PNG 사진을 선택해 주세요.');URL.revokeObjectURL(url);};
+  img.src=url;
+});
+$('pick').onclick=()=>$('file').click();
+$('cam').onclick=async()=>{
+  const v=$('video');
+  if(stream){ if(!v.videoWidth) return; setSource(v,v.videoWidth,v.videoHeight,true); stopCam(); return; }
+  try{
+    stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:1280},height:{ideal:960}},audio:false});
+    v.srcObject=stream; await v.play();
+    $('stage').className='stage live'; $('cam').textContent='지금 촬영'; $('go').disabled=true; setErr('');
+  }catch(e){stopCam();setErr('카메라를 열 수 없어요. 권한을 허용하거나 사진을 올려 주세요.');}
+};
+
+$('go').onclick=async()=>{
+  const btn=$('go'); btn.disabled=true; setErr(''); btn.textContent='분석 도구를 불러오는 중...';
+  try{
+    const det=await getDetector();
+    btn.textContent='얼굴을 분석하는 중...';
+    await new Promise(r=>setTimeout(r,50));
+    const out=det.detect(src), faces=out.faceLandmarks;
+    if(!faces.length) throw '얼굴을 찾지 못했어요. 밝은 곳에서 정면을 보고 찍은 사진을 사용해 주세요.';
+    if(faces.length>1) throw '얼굴이 여러 개예요. 한 사람만 나온 사진을 사용해 주세요.';
+    const lm=faces[0], m=measure(lm,src.width,src.height);
+    const bs={}; (out.faceBlendshapes[0]?.categories||[]).forEach(c=>bs[c.categoryName]=c.score);
+    const xs=lm.map(p=>p.x*src.width);
+    if(Math.max(...xs)-Math.min(...xs)<160) throw '얼굴이 너무 작아요. 더 가까이에서 찍은 사진을 사용해 주세요.';
+    if(Math.abs(m.yaw)>15||Math.abs(m.pitch)>20) throw '고개가 돌아가 있어요. 카메라를 정면으로 바라본 사진을 사용해 주세요.';
+    if((bs.jawOpen||0)>.3) throw '입이 벌어져 있어요. 입을 다문 사진을 사용해 주세요.';
+    const smile=((bs.mouthSmileLeft||0)+(bs.mouthSmileRight||0))/2;
+    drawMesh(lm);
+    $('formCard').style.display='none'; $('result').className='show';
+    render(calc(m,smile),lm);
+    $('result').scrollIntoView({block:'start'});
+  }catch(e){
+    setErr(typeof e==='string'?e:'분석 도구를 불러오지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.');
+  }
+  btn.disabled=false; btn.textContent='관상 분석하기';
+};
+
+function drawMesh(lm){
+  const c=$('view').getContext('2d'); c.drawImage(src,0,0);
+  const u=new lib.DrawingUtils(c), F=lib.FaceLandmarker, w=Math.max(1,src.width/700);
+  u.drawConnectors(lm,F.FACE_LANDMARKS_TESSELATION,{color:'#ffffff55',lineWidth:w*.5});
+  [F.FACE_LANDMARKS_FACE_OVAL,F.FACE_LANDMARKS_LEFT_EYE,F.FACE_LANDMARKS_RIGHT_EYE,F.FACE_LANDMARKS_LEFT_EYEBROW,F.FACE_LANDMARKS_RIGHT_EYEBROW,F.FACE_LANDMARKS_LIPS]
+    .forEach(k=>u.drawConnectors(lm,k,{color:'#1ec8e8',lineWidth:w*1.6}));
+}
+
+/* ---------- 계측값 → 관상 해석 ----------
+   [부위, 계측 키, 표준값, 허용폭, 분야(0재물 1애정 2직업 3건강), [작음, 보통, 큼] = [이름, 풀이]]
+   표준값은 MediaPipe 표준 얼굴 모델 기준. 실제 사진으로 시험하며 조정하세요. */
+const FEAT=[
+ ['이마 너비','fore',.819,.025,2,[['좁은 이마','한 분야를 깊게 파고드는 집중형'],['균형 이마','계획과 실행이 고른 편'],['넓은 이마','시야가 넓고 기획에 강한 상']]],
+ ['이마 높이(상정)','up',.19,.022,2,[['낮은 상정','생각보다 행동이 빠른 실전형'],['고른 상정','배움과 판단이 안정적'],['높은 상정','윗사람의 도움과 학업운']]],
+ ['중정(눈썹~코끝)','mid',.394,.022,0,[['짧은 중정','순발력 있게 기회를 잡는 형'],['고른 중정','실속을 챙기는 균형형'],['긴 중정','신중하게 쌓아 가는 축적형']]],
+ ['하정(코끝~턱)','low',.415,.025,3,[['짧은 하정','젊은 감각과 빠른 회복'],['고른 하정','생활 리듬이 안정적'],['긴 하정','끈기와 후반의 뒷심']]],
+ ['눈썹 길이','browLen',.287,.018,1,[['짧은 눈썹','독립심이 강하고 결단이 빠름'],['알맞은 눈썹','사람 관계가 원만'],['긴 눈썹','정이 깊고 인연이 오래감']]],
+ ['눈썹 모양','arch',.127,.035,2,[['일자 눈썹','솔직하고 실리적'],['완만한 눈썹','유연한 협상가'],['아치 눈썹','표현력과 감각이 뛰어남']]],
+ ['눈과 눈썹 사이','browGap',.122,.018,0,[['좁은 전택궁','추진력이 빠른 승부형'],['알맞은 전택궁','판단에 여유가 있음'],['넓은 전택궁','느긋함과 재산을 지키는 상']]],
+ ['미간(명궁)','glab',.182,.022,2,[['좁은 미간','꼼꼼하고 몰입이 강함'],['알맞은 미간','운의 통로가 트인 상'],['넓은 미간','포용력이 크고 낙천적']]],
+ ['눈 크기','eyeW',.169,.01,1,[['아담한 눈','관찰력이 좋고 신중함'],['알맞은 눈','감정 표현이 균형적'],['큰 눈','감수성과 매력이 풍부']]],
+ ['눈 열림','eyeOpen',.29,.05,3,[['가는 눈매','속이 깊고 인내심이 강함'],['편안한 눈매','기운이 안정적'],['또렷한 눈매','활력과 호기심이 넘침']]],
+ ['눈 사이','eyeGap',1.433,.12,1,[['가까운 눈','한 사람에게 집중하는 형'],['알맞은 간격','배려의 거리감이 좋음'],['먼 눈','넓게 사귀고 마음이 열림']]],
+ ['눈꼬리','tilt',2.5,2.5,1,[['내려간 눈꼬리','다정해서 호감을 얻음'],['수평 눈꼬리','담백하고 믿음직함'],['올라간 눈꼬리','자신감과 당찬 매력']]],
+ ['코 길이','noseL',.303,.02,2,[['짧은 코','친화력과 빠른 적응'],['알맞은 코','책임감이 고름'],['긴 코','원칙과 자존심이 강함']]],
+ ['콧볼 너비','noseW',.233,.018,0,[['좁은 콧볼','지출을 섬세하게 관리'],['알맞은 콧볼','벌고 모으는 균형'],['넓은 콧볼','재물을 담는 창고가 큼']]],
+ ['콧대 높이(재백궁)','noseH',.171,.022,0,[['낮은 콧대','협력에서 재물이 생김'],['알맞은 콧대','안정적인 재물 흐름'],['높은 콧대','스스로 벌어들이는 힘']]],
+ ['인중','phil',.075,.012,3,[['짧은 인중','반응이 빠르고 감각적'],['알맞은 인중','체력 관리가 고름'],['긴 인중','지구력과 장수의 상']]],
+ ['입 크기','mouthW',.32,.025,0,[['작은 입','알뜰하고 세심함'],['알맞은 입','말과 씀씀이가 균형적'],['큰 입','배짱이 있고 식복이 큼']]],
+ ['입술 두께','lip',.29,.05,1,[['얇은 입술','이성적이고 말이 정확함'],['알맞은 입술','정과 이성의 균형'],['도톰한 입술','애정 표현이 풍부']]],
+ ['입꼬리','corner',0,.03,1,[['내려간 입꼬리','진중하고 생각이 많음'],['수평 입꼬리','감정 기복이 적음'],['올라간 입꼬리','복을 부르는 밝은 상']]],
+ ['턱 너비(지각)','jaw',.775,.028,3,[['갸름한 턱','섬세하고 감각적'],['균형 턱','말년까지 안정적'],['넓은 턱','버티는 힘과 부동산운']]],
+ ['턱 길이','chinL',.229,.018,2,[['짧은 턱','기민하고 변화에 강함'],['알맞은 턱','마무리가 안정적'],['긴 턱','지도력과 뚝심']]]
+];
+const SHAPES={
+ long:['긴 얼굴 · 목(木)형',0,'배우고 성장하는 힘이 큽니다.'],
+ heart:['역삼각 얼굴 · 화(火)형',1,'감각이 빠르고 열정적입니다.'],
+ oval:['계란형 얼굴 · 토(土)형',2,'조화롭고 신뢰를 주는 인상입니다.'],
+ square:['각진 얼굴 · 금(金)형',3,'의지가 굳고 결단력이 있습니다.'],
+ round:['둥근 얼굴 · 수(水)형',4,'유연하고 사람을 끌어당깁니다.']
+};
+function shapeOf(m){
+  if(m.ratio>1.24) return 'long';
+  if(m.ratio<1.11) return m.jawAng<129?'square':'round';
+  if(m.jaw>.805) return 'square';
+  if(m.jaw<.748&&m.fore>.815) return 'heart';
+  return 'oval';
+}
+const clamp=(n,a=0,b=100)=>Math.max(a,Math.min(b,Math.round(n)));
+function hashStr(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
+
+function calc(m,smile){
+  const sum=[0,0,0,0], n=[0,0,0,0];
+  const feats=FEAT.map(([part,key,mu,sd,cat,txt])=>{
+    let z=(m[key]-mu)/sd;
+    if(smile>.35&&(key==='mouthW'||key==='corner'||key==='eyeOpen')) z=0; // 웃음에 의한 왜곡 제외
+    const i=z<-.8?0:z>.8?2:1;
+    /* 균형에 가까울수록, 관상에서 길하게 보는 방향일수록 가점 */
+    let s=82-Math.min(3,Math.abs(z))*11;
+    if(['fore','noseW','noseH','corner','glab','browGap','phil'].includes(key)) s+=Math.max(-2,Math.min(2,z))*7;
+    sum[cat]+=s; n[cat]++;
+    return {key,z,name:txt[i][0],desc:txt[i][1]};
+  });
+  const sym=clamp(100-m.sym*1800,40,100);
+  const bonus=[0,smile*6,0,(sym-80)*.3];
+  const names=['재물운','애정운','직업운','건강운'];
+  const cats=names.map((name,i)=>({name,score:clamp((sum[i]/n[i]-66)*1.6+66+bonus[i],5,98)}));
+  const total=clamp(cats.reduce((a,c)=>a+c.score,0)/4);
+  const key=shapeOf(m), seed=[key,...feats.map(f=>f.name)].join();
+  const mon=Array.from({length:12},(_,i)=>clamp(total+(hashStr(seed+i)%25)-12));
+  return {total,cats,mon,feats,sym,smile,m,shape:SHAPES[key]};
+}
+const LUCKY={colors:['초록색','빨간색','노란색','흰색','파란색'],nums:['3 · 8','2 · 7','5 · 10','4 · 9','1 · 6'],dirs:['동쪽','남쪽','중앙(집 안)','서쪽','북쪽']};
+const TIERS=[
+ {min:95,t:'천운(天運) · 하늘이 돕는 해',m:'오래 준비한 일이 한꺼번에 열매를 맺는, 일생에 몇 번 없는 흐름입니다.',a:'큰 결정을 내릴 용기를 내세요. 잘될수록 주변에 나누면 운이 더 오래갑니다.'},
+ {min:90,t:'대길(大吉) · 운이 활짝 열리는 해',m:'사람과 기회가 자연스럽게 모이고 하는 일마다 순풍이 부는 흐름입니다.',a:'기회가 오면 망설이지 말고 잡으세요. 들뜬 마음에 무리한 약속은 피하세요.'},
+ {min:85,t:'상길(上吉) · 성과가 눈에 보이는 해',m:'노력이 확실한 결과로 돌아오고 주변의 인정도 따라옵니다.',a:'미뤄둔 큰 도전을 시작하기 좋습니다. 상반기에 방향을 정하세요.'},
+ {min:80,t:'길(吉) · 상승 기류를 타는 해',m:'하는 일이 술술 풀리고 도움을 주는 사람이 곁에 나타납니다.',a:'새로운 시도에 적극적으로 나서세요. 인맥을 넓히는 것이 큰 힘이 됩니다.'},
+ {min:75,t:'중길(中吉) · 좋은 흐름이 이어지는 해',m:'큰 굴곡 없이 좋은 일이 차곡차곡 쌓이는 흐름입니다.',a:'계획한 일을 꾸준히 밀고 나가세요. 중간에 흔들리지 않는 것이 핵심입니다.'},
+ {min:70,t:'소길(小吉) · 노력한 만큼 돌아오는 해',m:'큰 행운보다 꾸준함이 힘을 발휘하고, 기본에 충실할수록 결과가 따라옵니다.',a:'계획을 작게 쪼개 하나씩 끝내세요. 중요한 결정은 한 번 더 확인하고 진행하세요.'},
+ {min:65,t:'양호 · 무난하게 잘 풀리는 해',m:'대체로 순조롭고, 작은 기쁜 일들이 자주 찾아오는 흐름입니다.',a:'여유가 있을 때 미리 준비해두면 하반기에 큰 도움이 됩니다.'},
+ {min:60,t:'순탄 · 큰 걱정 없이 흘러가는 해',m:'특별히 나쁜 일 없이 안정적으로 이어지는 흐름입니다.',a:'현재 하는 일을 지키면서 배움에 시간을 투자해 보세요.'},
+ {min:55,t:'안정 · 기반을 단단히 하는 해',m:'화려하진 않지만 발밑이 단단해지는 시기입니다.',a:'저축, 건강, 인간관계처럼 기본 체력을 키우는 데 집중하세요.'},
+ {min:50,t:'평(平) · 차분히 다지는 해',m:'크게 오르내림 없이 평탄한 흐름으로, 변화보다 정리와 준비에 어울립니다.',a:'새로 벌이기보다 가진 것을 가꾸세요. 배움과 건강 관리가 훗날 자산이 됩니다.'},
+ {min:45,t:'보통 이하 · 작은 걸림돌이 있는 해',m:'잔잔하다가도 사소한 일로 마음이 쓰이는 순간이 생기기 쉽습니다.',a:'작은 문제는 쌓아두지 말고 바로 해결하세요. 일정에 여유를 두면 좋습니다.'},
+ {min:40,t:'정체 · 잠시 숨 고르는 해',m:'뜻한 만큼 진전이 없어 답답하지만, 방향을 점검하기 좋은 시기입니다.',a:'속도를 내기보다 계획을 다시 점검하세요. 조급함이 가장 큰 적입니다.'},
+ {min:35,t:'주의 · 속도를 늦춰야 하는 해',m:'뜻대로 풀리지 않는 일이 생기기 쉬워 무리한 확장은 손해로 이어질 수 있습니다.',a:'큰 지출과 계약은 신중하게 하세요. 말을 아끼면 대부분 무난히 넘어갑니다.'},
+ {min:30,t:'경계 · 선택에 신중해야 하는 해',m:'판단이 흐려지기 쉬운 시기로, 충동적인 결정은 후회로 남을 수 있습니다.',a:'중요한 결정은 믿을 만한 사람과 상의하고 하루 이상 생각한 뒤 정하세요.'},
+ {min:25,t:'난관 · 시험이 이어지는 해',m:'예상치 못한 문제가 연달아 생길 수 있지만, 지나고 나면 큰 배움이 됩니다.',a:'한꺼번에 해결하려 하지 말고 우선순위를 정해 하나씩 처리하세요.'},
+ {min:20,t:'고전 · 인내가 필요한 해',m:'노력에 비해 결과가 더디게 따라오는 흐름입니다.',a:'결과에 일희일비하지 마세요. 꾸준히 버티는 사람이 결국 흐름을 뒤집습니다.'},
+ {min:15,t:'근신 · 웅크리고 힘을 모으는 해',m:'바깥으로 나서기보다 안으로 힘을 모아야 하는 시기입니다.',a:'새로운 일은 최소한으로 줄이고 휴식과 건강을 최우선으로 하세요.'},
+ {min:10,t:'위기 · 방어에 집중해야 하는 해',m:'손실과 갈등을 조심해야 하는 흐름으로, 지키는 것이 곧 이기는 것입니다.',a:'보증, 투자, 큰 약속은 피하고 가까운 사람의 조언에 귀 기울이세요.'},
+ {min:5,t:'한파 · 바닥을 다지는 해',m:'가장 낮은 곳에서 다음 도약을 준비하는 시기로, 오를 일만 남은 흐름입니다.',a:'혼자 끙끙대지 말고 주변에 도움을 요청하세요. 작은 회복에도 스스로를 칭찬하세요.'},
+ {min:0,t:'재충전 · 완전히 쉬어가는 해',m:'모든 것을 내려놓고 재정비해야 하는 시기이며, 지나고 나면 큰 전환점이 됩니다.',a:'무리한 계획은 내려놓고 몸과 마음의 회복에 집중하세요. 이 시기는 반드시 지나갑니다.'}
+];
+const CATTXT={
+ '재물운':[
+  ['재물이 크게 새어나가기 쉬운 시기입니다.','큰 지출·보증·투자는 피하고 현금 흐름부터 지키세요.'],
+  ['예상하지 못한 지출이 자주 생길 수 있습니다.','가계부를 쓰고 비상금을 따로 떼어두세요.'],
+  ['돈이 모이기보다 나가는 흐름입니다.','충동구매를 줄이고 고정 지출을 점검하세요.'],
+  ['수입이 들쭉날쭉해 불안할 수 있습니다.','새로운 투자보다 현재 자산 관리에 집중하세요.'],
+  ['크게 늘지도 줄지도 않는 잔잔한 흐름입니다.','자동이체 저축으로 꾸준히 쌓아가세요.'],
+  ['수입과 지출의 균형이 잡히는 흐름입니다.','목표 금액을 정하면 저축이 훨씬 쉬워집니다.'],
+  ['조금씩 여유가 생기는 흐름입니다.','소액 분산 투자나 자기계발에 쓰면 좋습니다.'],
+  ['부수입이나 보너스 같은 추가 수입 기회가 옵니다.','들어온 돈의 일부는 바로 저축으로 돌리세요.'],
+  ['재물이 눈에 띄게 늘어나는 흐름입니다.','수입이 늘수록 씀씀이도 함께 늘지 않게 관리하세요.'],
+  ['큰 재물운이 들어오는 최상의 흐름입니다.','큰 기회일수록 계약서와 조건을 꼼꼼히 확인하세요.']
+ ],
+ '애정운':[
+  ['감정의 골이 깊어지기 쉬운 시기입니다.','큰 결정은 미루고 서로 시간을 두고 마음을 정리하세요.'],
+  ['오해와 다툼이 잦아질 수 있습니다.','화가 날 땐 바로 말하지 말고 하룻밤 지난 뒤 이야기하세요.'],
+  ['마음이 엇갈리고 외로움을 느끼기 쉽습니다.','혼자만의 시간을 건강하게 쓰고 가까운 사람과 연락을 이어가세요.'],
+  ['관계에 거리감이 생기기 쉽습니다.','작은 안부와 고마움 표현이 거리를 좁혀줍니다.'],
+  ['큰 변화 없이 담담한 관계가 이어집니다.','익숙함에 기대지 말고 가끔 새로운 대화나 데이트를 시도하세요.'],
+  ['편안하고 안정적인 관계 흐름입니다.','작은 표현을 자주 하면 관계가 한층 깊어집니다.'],
+  ['따뜻한 교감이 늘어나는 흐름입니다.','주변 모임에 나가면 좋은 인연을 만나기 쉽습니다.'],
+  ['호감과 설렘이 찾아오는 흐름입니다.','마음이 가면 솔직하게 먼저 표현해 보세요.'],
+  ['인연이 활짝 열리는 흐름입니다.','좋은 사람 앞에서는 꾸밈없이 진심을 보여주세요.'],
+  ['사랑이 무르익는 최상의 흐름입니다.','결혼이나 약속 같은 중요한 결정을 하기에 좋은 시기입니다.']
+ ],
+ '직업운':[
+  ['일에서 큰 시련이 오기 쉬운 시기입니다.','무리한 이직·창업은 피하고 지금 자리를 지키세요.'],
+  ['업무 마찰과 피로가 크게 쌓입니다.','역할과 책임 범위를 분명히 하고 도움을 요청하세요.'],
+  ['성과가 잘 보이지 않아 답답할 수 있습니다.','결과보다 과정을 기록하며 기본기를 다지세요.'],
+  ['예상과 다르게 일이 꼬일 수 있습니다.','중요한 일은 한 번 더 확인하고 마감에 여유를 두세요.'],
+  ['변화 없이 맡은 일을 해나가는 흐름입니다.','자격증이나 공부 등 실력을 쌓는 데 시간을 쓰세요.'],
+  ['꾸준히 인정받는 안정적인 흐름입니다.','성과를 기록해두면 기회가 왔을 때 도움이 됩니다.'],
+  ['역할이 넓어지고 신뢰가 쌓이는 흐름입니다.','새 프로젝트를 맡아보면 좋은 경험이 됩니다.'],
+  ['눈에 띄는 성과를 내는 흐름입니다.','협업을 아끼지 말고 공을 나누면 더 크게 돌아옵니다.'],
+  ['승진·이직 등 도약의 기회가 오는 흐름입니다.','중요한 제안은 상반기 안에 움직이세요.'],
+  ['커리어의 정점에 오르는 최상의 흐름입니다.','큰 도전이나 독립도 좋지만 준비는 철저히 하세요.']
+ ],
+ '건강운':[
+  ['몸과 마음이 크게 지치기 쉬운 시기입니다.','정기 검진을 꼭 받고 일정을 줄여 충분히 쉬세요.'],
+  ['피로가 쌓여 면역이 떨어지기 쉽습니다.','수면 시간을 먼저 확보하고 무리한 운동은 피하세요.'],
+  ['스트레스로 컨디션 기복이 큽니다.','카페인·야식을 줄이고 규칙적인 생활을 지키세요.'],
+  ['잔병치레가 잦을 수 있습니다.','이상을 느끼면 미루지 말고 일찍 진료를 받으세요.'],
+  ['큰 문제는 없지만 활력이 다소 낮습니다.','가벼운 산책과 스트레칭부터 시작하세요.'],
+  ['무난하게 지나가는 건강 흐름입니다.','가벼운 운동 습관을 꾸준히 이어가세요.'],
+  ['컨디션이 점점 좋아지는 흐름입니다.','새로운 운동을 시작하기 좋은 시기입니다.'],
+  ['몸이 가볍고 활력이 도는 흐름입니다.','균형 잡힌 식단으로 좋은 컨디션을 유지하세요.'],
+  ['체력과 회복력이 좋은 흐름입니다.','컨디션을 믿고 과로하지 않도록 휴식 시간을 지키세요.'],
+  ['활력이 넘치는 최상의 건강 흐름입니다.','건강할 때 정기 검진으로 기초를 점검해두세요.']
+ ]
+};
+function tierOf(s){return TIERS.find(t=>s>=t.min);}
+function band(s){return Math.min(9,Math.floor(s/10));}
+
+function render(R){
+  const T=tierOf(R.total);
+  const [sn,se,sd]=R.shape;
+  const thirds=[['상정(초년)',R.m.up],['중정(중년)',R.m.mid],['하정(말년)',R.m.low]].map(([n,v])=>`<div class="pillar"><small>${n}</small><b>${Math.round(v*100)}%</b></div>`).join('');
+  /* 6개 부위별로 가장 두드러진 특징 하나를 보여줌 */
+  const PARTS=[['이마',['fore','up']],['눈썹',['browLen','arch','browGap','glab']],['눈',['eyeW','eyeOpen','eyeGap','tilt']],
+    ['코',['noseL','noseW','noseH']],['입',['mouthW','lip','corner','phil']],['턱',['jaw','chinL','low']]];
+  const feats=PARTS.map(([part,keys])=>{
+    const f=R.feats.filter(x=>keys.includes(x.key)).sort((a,b)=>Math.abs(b.z)-Math.abs(a.z))[0];
+    return `<div class="feat"><small>${part}</small><b>${f.name}</b><p>${f.desc}</p></div>`;
+  }).join('');
+  const cats=R.cats.map(c=>{
+    const [mean,adv]=CATTXT[c.name][band(c.score)];
+    return `<div class="cat"><div class="top"><h4>${c.name}</h4><b data-n="${c.score}">0</b></div>
+      <div class="meter"><i data-w="${c.score}"></i></div>
+      <p><em>의미</em> ${mean}</p><p><em>조언</em> ${adv}</p></div>`;
+  }).join('');
+
+  const max=Math.max(...R.mon), min=Math.min(...R.mon);
+  const bi=R.mon.indexOf(max)+1, wi=R.mon.indexOf(min)+1;
+  const months=R.mon.map((s,i)=>`<div class="mcol ${i+1===bi?'best':''} ${i+1===wi?'worst':''}"><b>${s}</b><i data-h="${s}"></i>${i+1}월</div>`).join('');
+
+  const C=2*Math.PI*84;
+  $('result').innerHTML=`
+  <div class="card">
+    <div class="shot"></div>
+    <h2 class="shape-name">${sn}</h2><p class="shape-desc">${sd}</p>
+    <div class="total">
+      <div class="ring">
+        <svg viewBox="0 0 190 190"><circle class="track" cx="95" cy="95" r="84" fill="none" stroke-width="10"/>
+        <circle class="bar" id="bar" cx="95" cy="95" r="84" fill="none" stroke-width="10" stroke-dasharray="${C}" stroke-dashoffset="${C}"/></svg>
+        <div class="num"><b id="tn">0</b><span>/ 100</span></div>
+      </div>
+      <div class="total-text">
+        <h2>${T.t}</h2>
+        <p>${T.m}</p>
+        <div class="advice"><b>조언</b>${T.a}</div>
+      </div>
+    </div>
+    <h3 class="sec">삼정 비율과 좌우 균형</h3>
+    <div class="pillars">${thirds}<div class="pillar"><small>좌우 대칭</small><b>${R.sym}점</b></div></div>
+    <h3 class="sec">부위별 정밀 분석</h3>
+    <div class="feats">${feats}</div>
+
+    <h3 class="sec">분야별 운세</h3>
+    <div class="cats">${cats}</div>
+
+    <h3 class="sec">2027년 월별 흐름</h3>
+    <div class="months">${months}</div>
+    <p class="mnote">가장 좋은 달은 <b>${bi}월(${max}점)</b>, 신중해야 할 달은 <b>${wi}월(${min}점)</b>입니다. 좋은 달에 중요한 일을 시작하고, 낮은 달에는 무리하지 마세요.</p>
+
+    <h3 class="sec">얼굴형 기운에 맞는 행운 요소</h3>
+    <div class="lucky">
+      <div><small>행운의 색</small><b>${LUCKY.colors[se]}</b></div>
+      <div><small>행운의 숫자</small><b>${LUCKY.nums[se]}</b></div>
+      <div><small>좋은 방향</small><b>${LUCKY.dirs[se]}</b></div>
+    </div>
+
+    <h3 class="sec">결과 공유하기</h3>
+    <div class="card-preview"><img id="cardPrev" alt="결과 카드 이미지 미리보기"></div>
+    <div class="share two">
+      <button type="button" class="sh-img" id="shImg">이미지로 공유</button>
+      <button type="button" class="sh-save" id="shSave">이미지 저장</button>
+    </div>
+
+    <button class="btn again"" id="again" type="button">다시 보기</button>
+    <p class="note">관상 풀이는 과학적 근거가 없는 재미용 콘텐츠입니다. 사진의 각도·표정·렌즈에 따라 결과가 달라질 수 있어요.</p>
+  </div>`;
+
+  /* 공유 */
+  window.__share={
+    text:`내 2027년 관상 운세는 ${R.total}점! (${T.t.split(' · ')[0]})\n얼굴형: ${sn}\n`+
+         R.cats.map(c=>`${c.name} ${c.score}`).join(' · '),
+    title:`${sn}의 2027년 운세는 ${R.total}점!`,
+    desc:`얼굴형: ${sn} · `+R.cats.map(c=>`${c.name} ${c.score}`).join(' · ')
+  };
+  window.__res={R,T};window.__cardFile=null;
+  $('shImg').onclick=shareImage;
+  $('shSave').onclick=saveImage;
+  prepareCard();
+
+  $('result').querySelector('.shot').appendChild($('view'));
+  $('again').onclick=()=>{ $('stage').appendChild($('view')); $('stage').className='stage'; $('go').disabled=true; $('result').className=''; $('result').innerHTML=''; $('formCard').style.display=''; window.scrollTo({top:0}); };
+
+  /* 애니메이션 */
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    $('bar').style.strokeDashoffset=C*(1-R.total/100);
+    document.querySelectorAll('.meter i').forEach(e=>e.style.width=e.dataset.w+'%');
+    document.querySelectorAll('.mcol i').forEach(e=>e.style.height=(e.dataset.h*0.7)+'%');
+    countUp($('tn'),R.total);
+    document.querySelectorAll('.cat .top b').forEach(e=>countUp(e,+e.dataset.n));
+  }));
+}
+
+function countUp(el,to){
+  const t0=performance.now(),dur=1300;
+  (function f(t){
+    const p=Math.min(1,(t-t0)/dur), e=1-Math.pow(1-p,3);
+    el.textContent=Math.round(to*e);
+    if(p<1) requestAnimationFrame(f);
+  })(t0);
+}
+
+/* =========================================================
+   공유 기능 (결과 이미지 공유 · 저장)
+   ========================================================= */
+let toastTimer;
+function toast(msg){
+  let t=document.querySelector('.toast');
+  if(!t){t=document.createElement('div');t.className='toast';t.setAttribute('role','status');document.body.appendChild(t);}
+  t.textContent=msg;t.classList.add('on');
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('on'),2800);
+}
+
+/* =========================================================
+   결과 이미지 카드 (1080 × 1300 PNG)
+   ========================================================= */
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
+function wrapCenter(c,text,cx,y,maxW,lh,maxLines){
+  const words=text.split(' '),lines=[];let line='';
+  words.forEach(w=>{const t=line?line+' '+w:w;if(c.measureText(t).width>maxW&&line){lines.push(line);line=w;}else line=t;});
+  if(line)lines.push(line);
+  if(lines.length>maxLines){lines.length=maxLines;lines[maxLines-1]=lines[maxLines-1].replace(/.$/,'…');}
+  lines.forEach((l,i)=>c.fillText(l,cx,y+i*lh));
+  return y+lines.length*lh;
+}
+async function drawCard(){
+  const {R,T}=window.__res;
+  try{
+    await document.fonts.load('900 60px "Pretendard Variable"','이것저것0123456789');
+    await document.fonts.load('700 30px "Pretendard Variable"','생일로보는년운세재물애정직업건강월흐름');
+  }catch(e){}
+  const F='"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif';
+  const W=1080,H=1300,cv=document.createElement('canvas');cv.width=W;cv.height=H;
+  const x=cv.getContext('2d');
+  const grad=(x0,x1)=>{const g=x.createLinearGradient(x0,0,x1,0);g.addColorStop(0,'#5b4cf5');g.addColorStop(.5,'#b04cf0');g.addColorStop(1,'#ff4d8d');return g;};
+
+  /* 배경 */
+  x.fillStyle='#f3f1ff';x.fillRect(0,0,W,H);
+  [[100,80,520,'rgba(91,76,245,.25)'],[1000,160,560,'rgba(255,77,141,.22)'],[900,1250,600,'rgba(30,200,232,.22)'],[80,1200,500,'rgba(255,138,61,.18)']].forEach(([cx,cy,r,col])=>{
+    const g=x.createRadialGradient(cx,cy,0,cx,cy,r);g.addColorStop(0,col);g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,W,H);
+  });
+
+  /* 상단 제목 */
+  x.textAlign='center';x.textBaseline='alphabetic';
+  x.fillStyle=grad(380,700);x.font=`900 64px ${F}`;x.fillText('이것저것',540,112);
+  x.fillStyle='#1a1633';x.font=`700 34px ${F}`;x.fillText('얼굴로 보는 2027년 운세',540,168);
+
+  /* 흰 카드 */
+  x.save();x.shadowColor='rgba(60,40,160,.22)';x.shadowBlur=40;x.shadowOffsetY=16;
+  x.fillStyle='#fff';rr(x,60,200,960,1040,44);x.fill();x.restore();
+
+  x.fillStyle='#5b4cf5';x.font=`800 30px ${F}`;x.fillText('나의 얼굴형: '+R.shape[0],540,250);
+
+  /* 점수 링 */
+  const cx=540,cy=395,rad=120;
+  x.lineWidth=22;x.lineCap='round';
+  x.strokeStyle='#e4e0f7';x.beginPath();x.arc(cx,cy,rad,0,Math.PI*2);x.stroke();
+  x.strokeStyle=grad(cx-rad,cx+rad);x.beginPath();x.arc(cx,cy,rad,-Math.PI/2,-Math.PI/2+Math.PI*2*R.total/100);x.stroke();
+  x.fillStyle=grad(cx-70,cx+70);x.font=`900 112px ${F}`;x.fillText(String(R.total),cx,cy+38);
+  x.fillStyle='#6c6890';x.font=`500 26px ${F}`;x.fillText('/ 100',cx,cy+80);
+
+  /* 등급 · 의미 */
+  let fs=40;x.font=`800 ${fs}px ${F}`;
+  while(x.measureText(T.t).width>860&&fs>26){fs-=2;x.font=`800 ${fs}px ${F}`;}
+  x.fillStyle='#1a1633';x.fillText(T.t,cx,586);
+  x.fillStyle='#6c6890';x.font=`500 28px ${F}`;
+  wrapCenter(x,T.m,cx,642,800,42,2);
+
+  /* 분야별 점수 */
+  R.cats.forEach((c,i)=>{
+    const bw=430,bh=118,bx=100+(i%2)*(bw+20),by=770+Math.floor(i/2)*(bh+16);
+    x.fillStyle='#f3f1ff';rr(x,bx,by,bw,bh,24);x.fill();
+    x.textAlign='left';x.fillStyle='#1a1633';x.font=`700 30px ${F}`;x.fillText(c.name,bx+28,by+50);
+    x.textAlign='right';x.fillStyle='#5b4cf5';x.font=`900 44px ${F}`;x.fillText(String(c.score),bx+bw-28,by+54);
+    x.fillStyle='#fff';rr(x,bx+28,by+78,bw-56,14,7);x.fill();
+    x.fillStyle=grad(bx+28,bx+bw-28);rr(x,bx+28,by+78,Math.max(14,(bw-56)*c.score/100),14,7);x.fill();
+  });
+
+  /* 월별 흐름 */
+  x.textAlign='left';x.fillStyle='#1a1633';x.font=`700 28px ${F}`;x.fillText('월별 흐름',100,1068);
+  const mx=Math.max(...R.mon),mn=Math.min(...R.mon),baseY=1185,maxH=85,colW=880/12;
+  R.mon.forEach((v,i)=>{
+    const h=Math.max(6,v/100*maxH),bx=100+i*colW+(colW-36)/2,by=baseY-h;
+    let col;
+    if(v===mx&&R.mon.indexOf(mx)===i) col='#ff4d8d';
+    else if(v===mn&&R.mon.indexOf(mn)===i) col='#cfc9ee';
+    else{col=x.createLinearGradient(0,by,0,baseY);col.addColorStop(0,'#1ec8e8');col.addColorStop(1,'#5b4cf5');}
+    x.fillStyle=col;rr(x,bx,by,36,h,9);x.fill();
+    x.textAlign='center';x.fillStyle='#1a1633';x.font=`700 18px ${F}`;x.fillText(String(v),bx+18,by-8);
+    x.fillStyle='#6c6890';x.font=`500 20px ${F}`;x.fillText(String(i+1),bx+18,baseY+26);
+  });
+
+  return cv;
+}
+async function getCardFile(){
+  if(window.__cardFile) return window.__cardFile;
+  const key=window.__res,c=await drawCard();
+  const blob=await new Promise(r=>c.toBlob(r,'image/png'));
+  const f=new File([blob],'face-fortune-2027.png',{type:'image/png'});
+  if(key===window.__res) window.__cardFile=f;
+  return f;
+}
+/* 결과가 나오면 미리 이미지를 만들고(카카오는 업로드까지) 준비해 둡니다 */
+async function prepareCard(){
+  const key=window.__res;
+  try{
+    const f=await getCardFile();
+    if(key!==window.__res) return;
+    const img=document.getElementById('cardPrev');
+    if(img){img.src=URL.createObjectURL(f);img.parentElement.classList.add('on');}
+  }catch(e){}
+}
+function downloadFile(f){
+  const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+}
+async function shareImage(){
+  toast('이미지를 준비하고 있어요...');
+  const f=await getCardFile(),d=window.__share;
+  if(navigator.canShare&&navigator.canShare({files:[f]})){
+    try{await navigator.share({files:[f],title:d.title,text:d.text});return;}
+    catch(e){if(e&&e.name==='AbortError')return;}
+  }
+  downloadFile(f);
+  toast('이미지를 저장했어요. 인스타그램·스레드·카카오톡에 올려 공유해 보세요!');
+}
+async function saveImage(){
+  const f=await getCardFile();
+  downloadFile(f);toast('이미지를 저장했어요!');
+}
+</script>
+</body>
+</html>
