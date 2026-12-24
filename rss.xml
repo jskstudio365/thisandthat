@@ -1,2 +1,29 @@
 <?xml version='1.0' encoding='utf-8'?>
-<rss version="2.0"><channel><title>이것저것</title><link>https://jskstudio365.vercel.app/</link><description>이것저것 다 해보는 놀이터</description><language>ko-KR</language><lastBuildDate>Thu, 24 Dec 2026 08:40:18 GMT</lastBuildDate><atom:link xmlns:atom="http://www.w3.org/2005/Atom" href="https://jskstudio365.vercel.app/rss.xml" rel="self" type="application/rss+xml" /><item><title>얼굴로 보는 연애 횟수</title><link>https://jskstudio365.vercel.app/storage/play3.html</link><guid isPermaLink="true">https://jskstudio365.vercel.app/storage/play3.html</guid><description>얼굴을 바탕으로 연애 횟수를 재미있게 살펴보는 콘텐츠입니다.</description></item><item><title>얼굴로 보는 2027년 운세</title><link>https://jskstudio365.vercel.app/storage/play2.html</link><guid isPermaLink="true">https://jskstudio365.vercel.app/storage/play2.html</guid><description>정면 사진을 이용해 2027년의 흐름을 살펴보는 콘텐츠입니다. 사진은 서버로 전송되지 않고 기기 안에서 분석된다고 안내합니다.</description></item><item><title>생일로 보는 2027년 운세</title><link>https://jskstudio365.vercel.app/storage/play1.html</link><guid isPermaLink="true">https://jskstudio365.vercel.app/storage/play1.html</guid><description>생년월일과 태어난 시간을 바탕으로 2027년 한 해의 흐름을 살펴보는 콘텐츠입니다.</description></item></channel></rss>
+<rss version="2.0">
+  <channel>
+    <title>이것저것</title>
+    <link>https://jskstudio365.vercel.app/</link>
+    <description>이것저것 다 해보는 놀이터</description>
+    <language>ko-KR</language>
+    <lastBuildDate>Thu, 24 Dec 2026 08:40:18 GMT</lastBuildDate>
+    <atom:link xmlns:atom="http://www.w3.org/2005/Atom" href="https://jskstudio365.vercel.app/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>얼굴로 보는 연애 횟수</title>
+      <link>https://jskstudio365.vercel.app/storage/play3.html</link>
+      <guid isPermaLink="true">https://jskstudio365.vercel.app/storage/play3.html</guid>
+      <description>얼굴을 바탕으로 연애 횟수를 재미있게 살펴보는 콘텐츠입니다.</description>
+    </item>
+    <item>
+      <title>얼굴로 보는 2027년 운세</title>
+      <link>https://jskstudio365.vercel.app/storage/play2.html</link>
+      <guid isPermaLink="true">https://jskstudio365.vercel.app/storage/play2.html</guid>
+      <description>정면 사진을 이용해 2027년의 흐름을 살펴보는 콘텐츠입니다. 사진은 서버로 전송되지 않고 기기 안에서 분석된다고 안내합니다.</description>
+    </item>
+    <item>
+      <title>생일로 보는 2027년 운세</title>
+      <link>https://jskstudio365.vercel.app/storage/play1.html</link>
+      <guid isPermaLink="true">https://jskstudio365.vercel.app/storage/play1.html</guid>
+      <description>생년월일과 태어난 시간을 바탕으로 2027년 한 해의 흐름을 살펴보는 콘텐츠입니다.</description>
+    </item>
+  </channel>
+</rss>
