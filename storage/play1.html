@@ -901,6 +901,30 @@ async function saveImage(){
   const f=await getCardFile();
   downloadFile(f);toast('이미지를 저장했어요!');
 }
+
+/* =========================================================
+   페이지 공유 (놀이 상자 아래 공유 버튼)
+   - 모바일: 기기 공유창 / 그 외: 링크 복사
+   ========================================================= */
+async function shareSite(){
+  const url=location.href.split('#')[0];
+  const d=window.__share;
+  const data={title:document.title,text:d?d.text:'생일로 보는 2027년 운세 - 이것저것',url};
+  if(navigator.share){
+    try{await navigator.share(data);return;}
+    catch(e){if(e&&e.name==='AbortError')return;}
+  }
+  let ok=false;
+  try{await navigator.clipboard.writeText(url);ok=true;}
+  catch(e){
+    const t=document.createElement('textarea');t.value=url;document.body.appendChild(t);t.select();
+    try{ok=document.execCommand('copy');}catch(_){}
+    t.remove();
+  }
+  toast(ok?'링크를 복사했어요. 친구에게 붙여넣어 공유해 보세요!':'복사에 실패했어요. 주소창의 주소를 직접 복사해 주세요.');
+}
+document.getElementById('shareSite').addEventListener('click',shareSite);
+  
 </script>
 </body>
 </html>
