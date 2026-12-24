@@ -315,6 +315,29 @@
   }
   .toast.on { opacity: 1; transform: translate(-50%, 0); }
 
+  /* ---------- 놀이 상자 아래 버튼 (공유 · 다른 놀이) ---------- */
+  .actions { --hover-grad: linear-gradient(105deg, #bdeffa 0%, #d9d3ff 52%, #ffe1c4 100%); }  /* 연한 하늘 → 라벤더 → 살구 */
+  .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }
+  .abtn {
+    position: relative; isolation: isolate; overflow: hidden;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 16px 10px; font: inherit; font-size: 16px; font-weight: 800; letter-spacing: -0.02em;
+    color: var(--indigo); background: var(--surface);
+    border: 2px solid var(--line); border-radius: 16px; cursor: pointer; text-decoration: none;
+    box-shadow: 0 8px 24px -16px rgba(60, 40, 160, .35);
+    transition: transform .2s, box-shadow .2s, border-color .25s;
+  }
+  /* 마우스를 올리면 그라데이션이 배경으로 서서히 나타남 */
+  .abtn::before {
+    content: ""; position: absolute; inset: 0; z-index: -1;
+    background: var(--hover-grad); opacity: 0; transition: opacity .25s;
+  }
+  .abtn svg { width: 20px; height: 20px; flex: none; }
+  .abtn:hover, .abtn:focus-visible { transform: translateY(-3px); border-color: #cfd6ff; box-shadow: 0 16px 28px -16px rgba(60, 40, 160, .45); }
+  .abtn:hover::before, .abtn:focus-visible::before { opacity: 1; }
+  .abtn:focus-visible { outline: 3px solid var(--indigo); outline-offset: 3px; }
+  @media (max-width: 380px) { .abtn { font-size: 14px; gap: 6px; } }
+
   /* ---------- 푸터 (메인과 동일) ---------- */
   .site-footer {
     position: relative;
@@ -400,6 +423,15 @@
     </section>
 
     <section id="result" aria-live="polite"></section>
+
+    <!-- 놀이 상자 아래: 공유 · 다른 놀이 해보기 -->
+    <div class="actions">
+      <button type="button" class="abtn" id="shareSite">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+        공유
+      </button>
+      <a class="abtn" href="../">다른 놀이 해보기</a>
+    </div>
 
     <!-- 운세 박스와 푸터 사이 가로 광고 -->
     <div class="ad-wide" aria-label="광고">
